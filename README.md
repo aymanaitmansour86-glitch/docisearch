@@ -1,11 +1,13 @@
 # DocuSearch – Recherche documentaire IA
 
-Membres : Aymane Aitmansour et Ayoub Elidrissi.
+Membres : Aymane Aitmansour et Ayoub Elidrissi (rôles dans [docs/equipe.md](docs/equipe.md)).
 
 Application web qui permet d'importer des documents (PDF, DOCX, TXT) et de poser des questions dessus.
 L'IA répond uniquement à partir du contenu des documents et affiche les passages utilisés (avec la page pour les PDF).
 
 L'IA tourne en local avec **Ollama** : gratuit, sans clé API et sans internet.
+
+![Une réponse avec sa source](docs/capture.png)
 
 ## Technologies
 
@@ -24,7 +26,7 @@ L'IA tourne en local avec **Ollama** : gratuit, sans clé API et sans internet.
 ## Fonctionnalités
 
 - Import de PDF, Word (.docx) et texte, avec OCR des PDF scannés (si Tesseract est installé)
-- Documents sauvegardés dans une base SQLite (`backend/documents.db`) : ils restent après un redémarrage
+- Documents sauvegardés dans une base SQLite (`data/documents.db`) : ils restent après un redémarrage
 - Questions de suivi : les derniers échanges sont envoyés au modèle (« et combien a-t-elle coûté ? »)
 - Historique des conversations, sauvegardé dans le navigateur
 - Export d'une réponse et de ses sources en texte (.txt) ou en PDF
@@ -33,72 +35,54 @@ L'IA tourne en local avec **Ollama** : gratuit, sans clé API et sans internet.
 ## Structure
 
 ```
-backend/
-  main.py              API : upload, OCR, SQLite, recherche BM25, appel à Ollama
-  requirements.txt
-  .env.example
-frontend/
-  src/App.jsx          état de l'application
-  src/api.js           appels au backend
-  src/historique.js    sauvegarde des conversations (localStorage)
-  src/export.js        export d'une réponse en .txt ou en PDF
-  src/surligner.jsx    surligne les mots de la question dans les passages sources
-  src/components/      Sidebar, Chat, Message, SourcesPanel, Markdown, Icons
-  src/styles.css       thème clair / sombre
+src/docusearch/   api.py, lecture.py, recherche.py, stockage.py, llm.py, config.py
+frontend/         interface React (Vite)
+tests/            tests pytest
+data/             document d'essai fictif et jeu d'évaluation
+scripts/          evaluate.py
+docs/             équipe, architecture, évaluation, suivi, compte rendu, soutenance
 ```
 
-## Installation
-
-1. Installer Ollama : https://ollama.com puis télécharger le modèle :
+## Lancement en une commande (Docker)
 
 ```
-ollama pull qwen2:7b
+docker compose up --build
 ```
 
-2. Backend :
+Puis ouvrir http://localhost:8000. Le premier lancement télécharge le modèle (plusieurs Go).
+
+## Installation sans Docker (Windows)
 
 ```
-cd backend
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+ollama pull qwen2:7b
+cd frontend && npm ci && npm run build && cd ..
+uvicorn docusearch.api:app --app-dir src --port 8000
 ```
 
-3. Frontend :
+Ouvrir http://localhost:8000. Pour développer l'interface : `npm run dev` dans `frontend/`.
+
+## Tests et évaluation
 
 ```
-cd frontend
-npm install
+ruff check .
+pytest -q
+python scripts/evaluate.py          # recherche seule
+python scripts/evaluate.py --llm    # réponses complètes, Ollama lancé
 ```
 
-4. Optionnel, pour lire les PDF scannés : installer Tesseract OCR
-   (https://github.com/UB-Mannheim/tesseract/wiki) en cochant la langue française.
-   S'il n'est pas dans `C:\Program Files\Tesseract-OCR`, indiquer son chemin dans `backend/.env`
-   (`TESSERACT_CMD=...`).
+## Limites
 
-## Lancement
-
-Ollama doit être lancé (icône dans la barre des tâches).
-
-Dans VS Code : `Ctrl+Shift+B` lance le backend et le frontend.
-
-Ou à la main, dans deux terminaux :
-
-```
-cd backend
-.venv\Scripts\python.exe -m uvicorn main:app --port 8000
-```
-
-```
-cd frontend
-npm run dev
-```
-
-Ouvrir http://localhost:5173
+- Recherche par mots (BM25) : un synonyme peut faire manquer un passage.
+- Le refus des questions hors document dépend de la consigne donnée au modèle.
+- Lent sans carte graphique.
+- Pas de comptes utilisateurs.
 
 ## Changer de modèle
 
-Copier `backend/.env.example` en `backend/.env` et modifier `OLLAMA_MODEL`
-(par exemple `llama3.2:3b`, plus rapide sur un PC sans carte graphique).
+Copier `.env.example` en `.env` et modifier `OLLAMA_MODEL`.
 
 ## Routes
 
