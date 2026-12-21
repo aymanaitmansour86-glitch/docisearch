@@ -1,0 +1,28 @@
+services:
+  ollama:
+    image: ollama/ollama
+    volumes: [ollama:/root/.ollama]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 30
+  modele:
+    image: ollama/ollama
+    environment:
+      OLLAMA_HOST: ollama:11434
+    command: pull ${OLLAMA_MODEL:-qwen2:7b}
+    depends_on:
+      ollama: {condition: service_healthy}
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2:7b}
+      DOCUSEARCH_DB: /app/data/documents.db
+    volumes: [documents:/app/data]
+    depends_on:
+      modele: {condition: service_completed_successfully}
+volumes:
+  ollama:
+  documents:
