@@ -10,7 +10,16 @@ function inline(texte, onCite, cle) {
     if (/^\*[^*]+\*$/.test(m)) return <em key={k}>{m.slice(1, -1)}</em>;
     if (CITATION.test(m)) {
       return [...new Set(m.match(/\d+/g))].map((n) => (
-        <button key={`${k}-${n}`} className="cite" onClick={() => onCite?.(Number(n))}>
+        <button
+          key={`${k}-${n}`}
+          className="cite"
+          aria-label={`Voir la source ${n}`}
+          onClick={(e) => {
+            // sinon le clic remonte jusqu'à la réponse, qui efface la citation choisie
+            e.stopPropagation();
+            onCite?.(Number(n));
+          }}
+        >
           {n}
         </button>
       ));
