@@ -1,5 +1,7 @@
 # DocuSearch – Recherche documentaire IA
 
+Membres : Aymane Aitmansour et Ayoub Elidrissi.
+
 Application web qui permet d'importer des documents (PDF, DOCX, TXT) et de poser des questions dessus.
 L'IA répond uniquement à partir du contenu des documents et affiche les passages utilisés (avec la page pour les PDF).
 
