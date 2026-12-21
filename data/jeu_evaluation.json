@@ -1,0 +1,66 @@
+[
+ {
+  "question": "Quelle est la durée du contrat de maintenance ?",
+  "attendu": "trente-six mois"
+ },
+ {
+  "question": "Quel est le montant de la redevance annuelle ?",
+  "attendu": "48 000"
+ },
+ {
+  "question": "En combien de temps un technicien intervient-il en cas de panne bloquante ?",
+  "attendu": "quatre heures"
+ },
+ {
+  "question": "Combien de temps les pièces remplacées sont-elles garanties ?",
+  "attendu": "douze mois"
+ },
+ {
+  "question": "Quelle pénalité s'applique en cas de retard d'intervention ?",
+  "attendu": "500 dirhams"
+ },
+ {
+  "question": "Quel préavis faut-il pour résilier ?",
+  "attendu": "quatre-vingt-dix jours"
+ },
+ {
+  "question": "Pendant combien de temps les sauvegardes sont-elles conservées ?",
+  "attendu": "trente jours"
+ },
+ {
+  "question": "Combien de temps la confidentialité reste-t-elle applicable après la fin ?",
+  "attendu": "cinq ans"
+ },
+ {
+  "question": "Quel est le délai de paiement des factures ?",
+  "attendu": "soixante jours"
+ },
+ {
+  "question": "Combien de journées de formation sont prévues par an ?",
+  "attendu": "deux journées"
+ },
+ {
+  "question": "Quand l'astreinte téléphonique est-elle assurée ?",
+  "attendu": "samedi"
+ },
+ {
+  "question": "Quel tribunal est compétent en cas de litige ?",
+  "attendu": "tribunal de commerce"
+ },
+ {
+  "question": "Quel est le nom du directeur technique ?",
+  "attendu": null
+ },
+ {
+  "question": "Quelle est la couleur du logo du prestataire ?",
+  "attendu": null
+ },
+ {
+  "question": "Combien de salariés compte le client ?",
+  "attendu": null
+ },
+ {
+  "question": "Quel est le taux de change retenu pour le dollar ?",
+  "attendu": null
+ }
+]
